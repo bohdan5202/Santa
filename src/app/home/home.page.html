@@ -1,21 +1,24 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
-  </ion-toolbar>
+<ion-header>
+  <ion-toolbar><ion-title>🎅 Visited homes</ion-title></ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (places().length === 0) {
+    <p class="ion-padding">No homes yet. Tap the camera to add one.</p>
+  }
+  <ion-list>
+    @for (p of places(); track p.id) {
+      <ion-item [routerLink]="['/place', p.id]" detail>
+        <ion-thumbnail slot="start"><img [src]="p.photoUrl" alt="" /></ion-thumbnail>
+        <ion-label>
+          <h2>{{ p.title }}</h2>
+          <p>{{ p.date | date: 'short' }}</p>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/add"><ion-icon name="camera"></ion-icon></ion-fab-button>
+  </ion-fab>
 </ion-content>
