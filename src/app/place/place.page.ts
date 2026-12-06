@@ -13,7 +13,7 @@ import { Place, PlacesService } from '../places';
 })
 export class PlacePage {
   private svc = inject(PlacesService);
-  id = input.required<string>(); // filled from :id thanks to withComponentInputBinding() in main.ts
+  id = input.required<string>();
   place = signal<Place | undefined>(undefined);
 
   async ionViewWillEnter() {

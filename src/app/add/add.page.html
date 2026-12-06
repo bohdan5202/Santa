@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>New home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (photo()) {
+    <img class="preview" [src]="'data:image/jpeg;base64,' + photo()" alt="" />
+  }
+  <ion-button expand="block" (click)="takePhoto()">
+    <ion-icon slot="start" name="camera"></ion-icon>
+    {{ photo() ? 'Retake photo' : 'Take photo' }}
+  </ion-button>
+
+  <ion-input label="Title" labelPlacement="stacked" fill="outline"
+             placeholder="Kate's house" [(ngModel)]="title"></ion-input>
+  <ion-textarea label="Description" labelPlacement="stacked" fill="outline" autoGrow
+                placeholder="gift: doll" [(ngModel)]="description"></ion-textarea>
+
+  @if (date()) {
+    <p>📅 {{ date() | date: 'medium' }}</p>
+    <p>📍 {{ coords().lat !== null ? coords().lat + ', ' + coords().lng : 'Location unavailable' }}</p>
+  }
+
+  <ion-button expand="block" color="success"
+              [disabled]="!photo() || !title() || saving()" (click)="save()">Save</ion-button>
+</ion-content>
