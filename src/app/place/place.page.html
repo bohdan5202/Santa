@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>{{ place()?.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (place(); as p) {
+    <img [src]="p.photoUrl" alt="" />
+    <h1>{{ p.title }}</h1>
+    <p>{{ p.description }}</p>
+    <p>📅 {{ p.date | date: 'medium' }}</p>
+    @if (p.lat !== null) {
+      <p>📍 <a [href]="'https://maps.google.com/?q=' + p.lat + ',' + p.lng" target="_blank">
+        {{ p.lat }}, {{ p.lng }}</a></p>
+    } @else {
+      <p>📍 Location unavailable</p>
+    }
+  }
+</ion-content>
