@@ -36,6 +36,8 @@ export class PlacesService {
       source: CameraSource.Camera,
       resultType: CameraResultType.Base64,
       quality: 60,
+      // PWA: open the phone's own camera app instead of a camera drawn inside the web page
+      webUseInput: true,
     });
     return photo.base64String!;
   }

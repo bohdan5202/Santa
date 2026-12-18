@@ -16,7 +16,8 @@ defineCustomElements(window);
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular(),
+    // scrollPadding off: we add keyboard space ourselves (app.component.ts), it is more reliable on iOS PWA
+    provideIonicAngular({ scrollPadding: false }),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
   ],
 });
