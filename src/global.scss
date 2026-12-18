@@ -36,7 +36,7 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-/* Keyboard fix (iOS PWA): add empty space at the bottom of every page
+/* Keyboard fix (iOS app and PWA): add empty space at the bottom of every page
    equal to the keyboard height, so you can scroll to inputs/buttons under it.
    --app-keyboard-height is set in app.component.ts */
 ion-content {
